@@ -226,7 +226,16 @@
     <h2 class="section-title">Nuestros trabajos</h2>
     <p class="section-sub">Un recorrido por algunos de los <strong>proyectos que realizamos</strong>.</p>
 
-    <div class="portfolio-grid">
+    <div class="portfolio-carousel" id="portfolio-carousel"
+     role="region" aria-roledescription="carrusel" aria-label="Proyectos realizados">
+
+  <button class="carousel-btn carousel-btn-prev" type="button"
+          aria-label="Proyecto anterior" aria-controls="portfolio-track">
+    <span aria-hidden="true">←</span>
+  </button>
+
+  <div class="portfolio-viewport">
+    <div class="portfolio-grid" id="portfolio-track">
 
       <article class="portfolio-card">
         <div class="portfolio-img-wrapper">
@@ -346,6 +355,14 @@
       </article>
 
     </div>
+  </div>
+
+  <button class="carousel-btn carousel-btn-next" type="button"
+          aria-label="Proyecto siguiente" aria-controls="portfolio-track">
+    <span aria-hidden="true">→</span>
+  </button>
+
+</div>
   </section>
 
   <section id="nosotros" class="team-section">

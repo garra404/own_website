@@ -618,6 +618,84 @@ nav a:focus-visible,
     box-shadow: 3px 3px 0 var(--border-color);
 }
 
+/* ---- Carrusel (solo se activa por JS en desktop) ---- */
+
+.carousel-btn {
+    display: none;
+}
+
+.portfolio-carousel.is-active {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 16px;
+}
+
+/* El padding deja lugar a las sombras duras y al efecto hover de las cards,
+   que de otro modo quedarían recortadas por el overflow */
+.portfolio-carousel.is-active .portfolio-viewport {
+    overflow: hidden;
+    padding: 14px 14px 22px;
+}
+
+.portfolio-carousel.is-active .portfolio-grid {
+    display: flex;
+    gap: 32px;
+    transform: translateX(calc(var(--i, 0) * -1 * (50% + 16px)));
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.portfolio-carousel.is-active .portfolio-card {
+    flex: 0 0 calc(50% - 16px); /* 2 visibles: (100% - gap) / 2 */
+    min-width: 0;
+}
+
+.portfolio-carousel.is-active .carousel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text-color);
+    background-color: var(--accent-purple);
+    border: var(--border-base);
+    border-radius: 50%;
+    box-shadow: 3px 3px 0 var(--border-color);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.portfolio-carousel.is-active .carousel-btn-next {
+    background-color: var(--accent-green);
+}
+
+.portfolio-carousel.is-active .carousel-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--border-color);
+}
+
+.portfolio-carousel.is-active .carousel-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--border-color);
+}
+
+.carousel-btn:focus-visible {
+    outline: 3px solid var(--accent-orange-strong);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-carousel.is-active .portfolio-grid,
+    .portfolio-carousel.is-active .carousel-btn {
+        transition: none;
+    }
+}
+
 
 /* ==========================================================================
    EQUIPO

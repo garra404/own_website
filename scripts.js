@@ -296,3 +296,124 @@ if (!prefersReducedMotion) {
         titleObserver.observe(title);
     });
 }
+
+// ===== Carrusel infinito del portfolio (solo desktop) =====
+(function initPortfolioCarousel() {
+    const carousel = document.getElementById('portfolio-carousel');
+    if (!carousel) return;
+
+    const track = carousel.querySelector('.portfolio-grid');
+    const prevBtn = carousel.querySelector('.carousel-btn-prev');
+    const nextBtn = carousel.querySelector('.carousel-btn-next');
+
+    const originals = Array.from(track.children);
+    const total = originals.length;
+    const CLONES = 2; // = cantidad de cards visibles
+    if (total <= CLONES) return; // con 2 o menos cards no tiene sentido
+
+    const mq = window.matchMedia('(min-width: 1024px)');
+    let position = CLONES;
+    let busy = false;
+    let fallbackTimer;
+
+    // Rango válido de position: [CLONES, total + CLONES - 1]
+    // Fuera de ese rango, saltamos (sin animación) al equivalente cíclico.
+    function render(animate) {
+        track.style.transition = animate ? '' : 'none';
+        track.style.setProperty('--i', position);
+        if (!animate) {
+            void track.offsetWidth; // fuerza reflow antes de reactivar la transición
+            track.style.transition = '';
+        }
+    }
+
+    function normalize() {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+
+        const minPos = CLONES;
+        const maxPos = total + CLONES - 1;
+
+        if (position > maxPos) position -= total;
+        else if (position < minPos) position += total;
+
+        render(false);
+        busy = false;
+    }
+
+    function move(delta) {
+        if (busy) return; // ignora clics mientras anima
+        busy = true;
+
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+
+        position += delta;
+        render(!prefersReducedMotion);
+
+        if (prefersReducedMotion) {
+            normalize();
+        } else {
+            // Red de seguridad: si transitionend no llega (tab en background, etc.)
+            fallbackTimer = setTimeout(normalize, 800);
+        }
+    }
+
+    function makeClone(card) {
+        const clone = card.cloneNode(true);
+        clone.classList.add('is-clone');
+        clone.setAttribute('aria-hidden', 'true');
+
+        // Los clones deben ser clickeables (mismo destino que el original),
+        // pero NO deben recibir foco de teclado: eso lo maneja el original.
+        clone.querySelectorAll('a, button').forEach(el => {
+            el.setAttribute('tabindex', '-1');
+        });
+
+        // El video clonado queda en su poster: no reproducimos duplicados
+        clone.querySelectorAll('video').forEach(v => {
+            v.removeAttribute('autoplay');
+            v.preload = 'none';
+            v.pause?.();
+        });
+
+        return clone;
+    }
+
+    function activate() {
+        if (carousel.classList.contains('is-active')) return;
+
+        track.prepend(...originals.slice(-CLONES).map(makeClone));
+        track.append(...originals.slice(0, CLONES).map(makeClone));
+
+        carousel.classList.add('is-active');
+        position = CLONES;
+        busy = false;
+        render(false);
+    }
+
+    function deactivate() {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+
+        track.querySelectorAll('.is-clone').forEach(c => c.remove());
+        track.style.removeProperty('--i');
+        track.style.transition = '';
+        carousel.classList.remove('is-active');
+
+        position = CLONES;
+        busy = false;
+    }
+
+    prevBtn.addEventListener('click', () => move(-1));
+    nextBtn.addEventListener('click', () => move(1));
+
+    track.addEventListener('transitionend', (e) => {
+        if (e.target === track && e.propertyName === 'transform' && busy) {
+            normalize();
+        }
+    });
+
+    mq.addEventListener('change', (e) => (e.matches ? activate() : deactivate()));
+    if (mq.matches) activate();
+})();
