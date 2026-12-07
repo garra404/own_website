@@ -635,7 +635,7 @@ nav a:focus-visible,
    que de otro modo quedarían recortadas por el overflow */
 .portfolio-carousel.is-active .portfolio-viewport {
     overflow: hidden;
-    padding: 14px 14px 22px;
+    padding: 24px 14px 22px;
 }
 
 .portfolio-carousel.is-active .portfolio-grid {
@@ -689,10 +689,50 @@ nav a:focus-visible,
     outline-offset: 4px;
 }
 
+/* Animación al mover el carrusel: capas desfasadas.
+   Usa las propiedades independientes `translate` y `rotate` para no pisar
+   los `transform` del hover ni el translateX del track. */
+.portfolio-carousel.is-active .portfolio-card.anim .portfolio-img-wrapper {
+    animation: portfolio-lag-img 0.85s cubic-bezier(0.34, 1.45, 0.5, 1) both;
+    animation-delay: var(--d, 0ms);
+}
+
+.portfolio-carousel.is-active .portfolio-card.anim .portfolio-content {
+    animation: portfolio-lag-content 0.85s cubic-bezier(0.34, 1.45, 0.5, 1) both;
+    animation-delay: calc(var(--d, 0ms) + 70ms);
+}
+
+@keyframes portfolio-lag-img {
+    from {
+        translate: calc(var(--dir) * 70px) calc(var(--dir) * -8px);
+        rotate: calc(var(--dir) * 2deg);
+    }
+    to {
+        translate: 0 0;
+        rotate: 0deg;
+    }
+}
+
+@keyframes portfolio-lag-content {
+    from {
+        translate: calc(var(--dir) * -55px) calc(var(--dir) * 10px);
+        rotate: calc(var(--dir) * -1.5deg);
+    }
+    to {
+        translate: 0 0;
+        rotate: 0deg;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .portfolio-carousel.is-active .portfolio-grid,
     .portfolio-carousel.is-active .carousel-btn {
         transition: none;
+    }
+
+    .portfolio-carousel.is-active .portfolio-card.anim .portfolio-img-wrapper,
+    .portfolio-carousel.is-active .portfolio-card.anim .portfolio-content {
+        animation: none;
     }
 }
 

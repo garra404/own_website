@@ -341,6 +341,29 @@ if (!prefersReducedMotion) {
         busy = false;
     }
 
+    // Animación "capas desfasadas": al mover el carrusel, la imagen y el contenido
+    // de cada card se despegan en sentidos opuestos y se reacomodan con un rebote.
+    // dir = 1 (siguiente) o -1 (anterior): invierte el sentido y el orden del escalonado.
+    function playCardAnimation(dir) {
+        Array.from(track.children).forEach((card, idx) => {
+            card.classList.remove('anim');
+            const slot = idx - position; // posición relativa a la ventana visible
+            if (slot < -1 || slot > CLONES) return; // solo visibles y vecinas
+            const order = dir > 0 ? Math.max(slot, 0) : Math.max(CLONES - 1 - slot, 0);
+            card.style.setProperty('--dir', dir);
+            card.style.setProperty('--d', `${order * 90}ms`);
+            void card.offsetWidth; // fuerza reflow para re-disparar la animación
+            card.classList.add('anim');
+        });
+    }
+
+    // Limpia la clase cuando termina la animación de la capa de contenido (la última en terminar)
+    track.addEventListener('animationend', (e) => {
+        if (e.target.classList.contains('portfolio-content')) {
+            e.target.closest('.portfolio-card')?.classList.remove('anim');
+        }
+    });
+
     function move(delta) {
         if (busy) return; // ignora clics mientras anima
         busy = true;
@@ -350,6 +373,7 @@ if (!prefersReducedMotion) {
 
         position += delta;
         render(!prefersReducedMotion);
+        if (!prefersReducedMotion) playCardAnimation(delta);
 
         if (prefersReducedMotion) {
             normalize();
