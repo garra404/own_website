@@ -68,16 +68,16 @@ body.no-scroll {
 }
 
 .visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  border: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 
@@ -120,8 +120,6 @@ body.no-scroll {
 }
 
 
-
-
 /* ==========================================================================
    HEADER Y NAVEGACIÓN
    ========================================================================== */
@@ -135,12 +133,8 @@ header {
     padding: 20px 0;
 }
 
-.logo {
-    width: fit-content;
-    height: fit-content;
-}
-
 .logo img {
+    display: block;
     width: 100px;
     height: auto;
     user-select: none;
@@ -149,17 +143,9 @@ header {
 
 /* Pulso del logo y de los títulos de sección al activarse la clase .coin */
 @keyframes pulso {
-    0% {
-        transform: scale(1);
-    }
-
-    35% {
-        transform: scale(1.06);
-    }
-
-    100% {
-        transform: scale(1);
-    }
+    0%   { transform: scale(1); }
+    35%  { transform: scale(1.06); }
+    100% { transform: scale(1); }
 }
 
 .img-logo.coin,
@@ -170,9 +156,6 @@ header {
 
 nav {
     display: flex;
-    /* Scroll interno si los enlaces no entran en pantalla (menú móvil) */
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
 }
 
 nav a {
@@ -209,19 +192,9 @@ nav a:hover {
     transition: top 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
-.hamburger span:nth-child(1) {
-    top: 0;
-}
-
-.hamburger span:nth-child(2) {
-    top: 50%;
-    margin-top: -1.5px;
-}
-
-.hamburger span:nth-child(3) {
-    top: 100%;
-    margin-top: -3px;
-}
+.hamburger span:nth-child(1) { top: 0; }
+.hamburger span:nth-child(2) { top: 50%; margin-top: -1.5px; }
+.hamburger span:nth-child(3) { top: 100%; margin-top: -3px; }
 
 /* Menú abierto: las tres barras forman una X */
 .hamburger.active span:nth-child(1) {
@@ -299,14 +272,8 @@ nav a:hover {
 }
 
 @keyframes cursor-blink {
-    0%,
-    100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0;
-    }
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0; }
 }
 
 
@@ -333,24 +300,25 @@ nav a:hover {
     box-shadow: 6px 6px 0 var(--border-color);
 }
 
+
 /* ==========================================================================
    ESTADOS DE FOCO VISIBLES (NAVEGACIÓN POR TECLADO / ACCESIBILIDAD)
    ========================================================================== */
 
-/* Botones principales y enlaces de navegación */
 .btn-main:focus-visible,
 .portfolio-link:focus-visible,
 nav a:focus-visible,
-.hamburger:focus-visible {
-  outline: 3px solid var(--accent-orange-strong);
-  outline-offset: 4px;
+.hamburger:focus-visible,
+.carousel-btn:focus-visible {
+    outline: 3px solid var(--accent-orange-strong);
+    outline-offset: 4px;
 }
 
-/* Ajuste específico para cards o elementos dentro del banner si reciben foco */
+/* Solo aplica si el elemento recibe foco (requiere tabindex en el HTML) */
 .interactive-banner:focus-visible,
 .card:focus-visible {
-  outline: 3px dashed var(--text-color);
-  outline-offset: 4px;
+    outline: 3px dashed var(--text-color);
+    outline-offset: 4px;
 }
 
 
@@ -428,17 +396,9 @@ nav a:focus-visible,
     margin-bottom: 12px;
 }
 
-.card-purple {
-    background-color: var(--accent-purple);
-}
-
-.card-orange {
-    background-color: var(--accent-orange);
-}
-
-.card-green {
-    background-color: var(--accent-green);
-}
+.card-purple { background-color: var(--accent-purple); }
+.card-orange { background-color: var(--accent-orange); }
+.card-green  { background-color: var(--accent-green); }
 
 /* Emoji gigante que cruza la esquina inferior derecha al hacer hover */
 .card-hover-emoji {
@@ -464,6 +424,7 @@ nav a:focus-visible,
 }
 
 /* ===== Aparición de las cards de "servicios" al scrollear ===== */
+/* Requiere que el JS agregue la clase .js al <html> o <body>. */
 .js .grid-section .card {
     opacity: 0;
     transform: translateY(48px);
@@ -684,11 +645,6 @@ nav a:focus-visible,
     box-shadow: 1px 1px 0 var(--border-color);
 }
 
-.carousel-btn:focus-visible {
-    outline: 3px solid var(--accent-orange-strong);
-    outline-offset: 4px;
-}
-
 /* Animación al mover el carrusel: capas desfasadas.
    Usa las propiedades independientes `translate` y `rotate` para no pisar
    los `transform` del hover ni el translateX del track. */
@@ -777,13 +733,8 @@ nav a:focus-visible,
     transform: rotate(-3deg);
 }
 
-.team-card:nth-child(2) .role-badge {
-    transform: rotate(2deg);
-}
-
-.team-card:nth-child(3) .role-badge {
-    transform: rotate(-2deg);
-}
+.team-card:nth-child(2) .role-badge { transform: rotate(2deg); }
+.team-card:nth-child(3) .role-badge { transform: rotate(-2deg); }
 
 /*
    Marco del avatar. Orden de las capas (z-index):
@@ -829,21 +780,10 @@ nav a:focus-visible,
     opacity: 1;
 }
 
-.emoji-layer.emoji-back-3 {
-    z-index: 10;
-}
-
-.emoji-layer.emoji-back-2 {
-    z-index: 20;
-}
-
-.emoji-layer.emoji-back-1 {
-    z-index: 30;
-}
-
-.emoji-layer.emoji-front {
-    z-index: 50;
-}
+.emoji-layer.emoji-back-3 { z-index: 10; }
+.emoji-layer.emoji-back-2 { z-index: 20; }
+.emoji-layer.emoji-back-1 { z-index: 30; }
+.emoji-layer.emoji-front  { z-index: 50; }
 
 .falling-emoji {
     position: absolute;
@@ -860,20 +800,9 @@ nav a:focus-visible,
     filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.15));
 }
 
-.emoji-back-1 .falling-emoji {
-    font-size: 1.6rem;
-    opacity: 0.85;
-}
-
-.emoji-back-2 .falling-emoji {
-    font-size: 1.1rem;
-    opacity: 0.6;
-}
-
-.emoji-back-3 .falling-emoji {
-    font-size: 0.7rem;
-    opacity: 0.4;
-}
+.emoji-back-1 .falling-emoji { font-size: 1.6rem; opacity: 0.85; }
+.emoji-back-2 .falling-emoji { font-size: 1.1rem; opacity: 0.6; }
+.emoji-back-3 .falling-emoji { font-size: 0.7rem; opacity: 0.4; }
 
 
 /* ==========================================================================
@@ -903,30 +832,31 @@ footer {
     font-weight: 600;
 }
 
-footer p:last-child a {
-  color: inherit;
-  text-decoration-line: underline;
-  text-decoration-style: wavy;
-  text-decoration-color: currentColor;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1.5px;
-}
-
-footer p:last-child a:hover {
-  text-decoration-color: #E59523;
-  text-decoration-thickness: 2px;
-}
-
 footer a,
 footer a:link,
 footer a:visited,
 footer a:active {
-  color: inherit;
+    color: inherit;
 }
+
+footer p:last-child a {
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: currentColor;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+}
+
+footer p:last-child a:hover {
+    text-decoration-color: #E59523;
+    text-decoration-thickness: 2px;
+}
+
 
 /* ==========================================================================
    TEXTURA DE FONDO
-   Círculos que se desplazan lentamente y se desvanecen hacia el centro desde los bordes superior e inferior.
+   Círculos que se desplazan lentamente y se desvanecen hacia el centro desde
+   los bordes superior e inferior.
    ========================================================================== */
 
 .bg-dots {
@@ -935,14 +865,18 @@ footer a:active {
     overflow: hidden;
     pointer-events: none;
     z-index: -1;
-    /* Dos degradados superpuestos: uno desde el borde inferior y otro desde el superior.
-       Cada franja mide 40vh: sólida los primeros 12vh y se desvanece hasta los 40vh. */
+    /* Unión de dos degradados: uno desde el borde inferior y otro desde el
+       superior. Cada franja es sólida los primeros 12vh y se desvanece hasta
+       26vh. mask-composite: add es necesario para SUMAR ambas máscaras
+       (por defecto se intersecan y el patrón casi no se ve). */
     -webkit-mask-image:
         linear-gradient(to top, black 12vh, transparent 26vh),
         linear-gradient(to bottom, black 12vh, transparent 26vh);
     mask-image:
         linear-gradient(to top, black 12vh, transparent 26vh),
         linear-gradient(to bottom, black 12vh, transparent 26vh);
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
 }
 
 .bg-dots::before,
@@ -952,7 +886,7 @@ footer a:active {
     top: 0;
     bottom: 0;
     left: 0;
-    /* El ancho extra y el desplazamiento de 25px (= background-size) generan un loop sin saltos */
+    /* El ancho extra y el desplazamiento de 20px (= background-size) generan un loop sin saltos */
     width: calc(100% + 20px);
     background-image: radial-gradient(circle, var(--text-color) 5px, transparent 2.5px);
     background-size: 20px 20px;
@@ -961,13 +895,8 @@ footer a:active {
 }
 
 @keyframes dots-drift {
-    from {
-        transform: translateX(0);
-    }
-
-    to {
-        transform: translateX(-20px);
-    }
+    from { transform: translateX(0); }
+    to   { transform: translateX(-20px); }
 }
 
 
@@ -985,11 +914,6 @@ footer a:active {
 
     header {
         padding: 16px 0;
-    }
-
-    .logo {
-        font-size: 1.5rem;
-        padding: 6px 16px;
     }
 
     .hamburger {
@@ -1135,17 +1059,7 @@ footer a:active {
         padding: 12px 0;
     }
 
-    .logo {
-        font-size: 1.3rem;
-        padding: 6px 12px;
-    }
-
     .hamburger span {
-        height: 2.5px;
-    }
-
-    .close-menu span {
-        width: 24px;
         height: 2.5px;
     }
 
@@ -1240,21 +1154,10 @@ footer a:active {
         height: 210px;
     }
 
-    .emoji-front .falling-emoji {
-        font-size: 2.1rem;
-    }
-
-    .emoji-back-1 .falling-emoji {
-        font-size: 1.3rem;
-    }
-
-    .emoji-back-2 .falling-emoji {
-        font-size: 1.05rem;
-    }
-
-    .emoji-back-3 .falling-emoji {
-        font-size: 0.8rem;
-    }
+    .emoji-front .falling-emoji  { font-size: 2.1rem; }
+    .emoji-back-1 .falling-emoji { font-size: 1.3rem; }
+    .emoji-back-2 .falling-emoji { font-size: 1.05rem; }
+    .emoji-back-3 .falling-emoji { font-size: 0.8rem; }
 
     .interactive-banner {
         margin-bottom: 48px;
