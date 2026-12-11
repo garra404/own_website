@@ -209,17 +209,24 @@
       });
     }
 
-    // 5b. Revelado al entrar en viewport
+    // 5b. Revelado escalonado: h2 a, burbuja a, h2 b, burbuja b, h2 c, burbuja c
     if (prefersReducedMotion) return;
+
+    const revealTargets = Array.from(
+      document.querySelectorAll('.grid-section .card-title, .grid-section .card-box')
+    );
+    if (!revealTargets.length) return;
+
+    const STEP_MS = 110;
 
     const cardObserver = new IntersectionObserver(
       (entries) => {
-        const toReveal = entries.filter(
-          (entry) => entry.isIntersecting || entry.boundingClientRect.top < 0
-        );
+        const toReveal = entries
+          .filter((entry) => entry.isIntersecting || entry.boundingClientRect.top < 0)
+          .sort((a, b) => revealTargets.indexOf(a.target) - revealTargets.indexOf(b.target));
 
         toReveal.forEach((entry, i) => {
-          entry.target.style.transitionDelay = `${i * 120}ms`;
+          entry.target.style.transitionDelay = `${i * STEP_MS}ms`;
           entry.target.classList.add('is-visible');
           cardObserver.unobserve(entry.target);
         });
@@ -227,7 +234,7 @@
       { threshold: 0, rootMargin: '0px 0px -10% 0px' }
     );
 
-    serviceCards.forEach((card) => cardObserver.observe(card));
+    revealTargets.forEach((el) => cardObserver.observe(el));
   };
 
   // ---------------------------------------------------------------------------
