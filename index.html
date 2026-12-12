@@ -51,6 +51,7 @@
         "@type": "ContactPoint",
         "contactType": "customer service",
         "email": "garra404ok@gmail.com",
+        "url": "https://garra404.com.ar/#contacto",
         "availableLanguage": "Spanish"
       },
       "employee": [
@@ -445,9 +446,48 @@
 
   <section id="contacto" class="interactive-banner claw-hover">
     <img class="claw-mark" src="./assets/garra-mark.svg" alt="" aria-hidden="true">
-    <h2>¿Tenés una idea en mente?</h2>
-    <p style="margin: 16px 0 24px 0; font-size: 1.1rem;">Escribinos y coordinemos una llamada sin compromiso.</p>
-    <a href="mailto:garra404ok@gmail.com" class="btn-main" style="background-color: white;">garra404ok@gmail.com</a>
+
+    <div class="contact-layout">
+      <div class="contact-info">
+        <h2>¿Tenés una idea en mente?</h2>
+        <p>Escribinos a <a href="mailto:garra404ok@gmail.com" class="contact-email-link"><strong>garra404ok@gmail.com</strong></a> o completá el formulario, nos contactaremos a la brevedad:</p>
+      </div>
+
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="form-field">
+          <label for="contact-name" class="visually-hidden">Nombre y apellido</label>
+          <input type="text" id="contact-name" name="name" placeholder="Nombre y apellido" required autocomplete="name">
+        </div>
+
+        <div class="form-field">
+          <label for="contact-email" class="visually-hidden">Email</label>
+          <input type="email" id="contact-email" name="email" placeholder="Email" required autocomplete="email">
+        </div>
+
+        <div class="form-field">
+          <label for="contact-phone" class="visually-hidden">Celular</label>
+          <input type="tel" id="contact-phone" name="phone" placeholder="Celular" required autocomplete="tel">
+        </div>
+
+        <div class="form-field">
+          <label for="contact-company" class="visually-hidden">Empresa / Marca (opcional)</label>
+          <input type="text" id="contact-company" name="company" placeholder="Empresa/ Marca (opcional)" autocomplete="organization">
+        </div>
+
+        <div class="form-field">
+          <label for="contact-message" class="visually-hidden">Mensaje</label>
+          <textarea id="contact-message" name="message" rows="5" placeholder="Mensaje" required></textarea>
+        </div>
+
+        <div class="visually-hidden" aria-hidden="true">
+        <label for="contact-website">No completar este campo</label>
+        <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button type="submit" class="btn-main contact-submit">Contactanos</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </section>
   </main>
   <footer>

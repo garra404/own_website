@@ -21,7 +21,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // 1. Menú de navegación
+  // Menú de navegación
   // ---------------------------------------------------------------------------
   const initNavMenu = () => {
     const hamburger = document.getElementById('hamburger');
@@ -58,7 +58,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // 2. Logo: bloqueo de menú contextual + animación "coin"
+  // Logo: bloqueo de menú contextual + animación "coin"
   // ---------------------------------------------------------------------------
   const initLogo = () => {
     const logoImg = document.querySelector('.img-logo');
@@ -73,7 +73,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // 3. Parallax de avatares
+  // Parallax de avatares
   // ---------------------------------------------------------------------------
   const initAvatarParallax = () => {
     const avatarFrames = document.querySelectorAll('.avatar-frame');
@@ -108,7 +108,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // 4. Lluvia de emojis en las avatar-cards
+  // Lluvia de emojis en las avatar-cards
   // ---------------------------------------------------------------------------
   const initEmojiRain = () => {
     const avatarFrames = document.querySelectorAll('.avatar-frame');
@@ -186,13 +186,12 @@
   };
 
   // ---------------------------------------------------------------------------
-  // 5. Cards de servicios: emoji gigante al tocar (touch) + aparición al scroll
+  // Cards de servicios: emoji gigante al tocar (touch) + aparición al scroll
   // ---------------------------------------------------------------------------
   const initServiceCards = () => {
     const serviceCards = document.querySelectorAll('.grid-section .card');
     if (!serviceCards.length) return;
 
-    // 5a. Emoji gigante en touch (sin hover real)
     if (!supportsHover) {
       serviceCards.forEach((card) => {
         card.addEventListener('click', () => {
@@ -209,7 +208,6 @@
       });
     }
 
-    // 5b. Revelado escalonado: h2 a, burbuja a, h2 b, burbuja b, h2 c, burbuja c
     if (prefersReducedMotion) return;
 
     const revealTargets = Array.from(
@@ -238,7 +236,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // 6. Rotador de palabras del hero
+  // Rotador de palabras del hero
   // ---------------------------------------------------------------------------
   const initWordRotator = () => {
     const wordRotator = document.getElementById('word-rotator');
@@ -302,7 +300,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // 7. Pulso en los h2 de sección al entrar en pantalla
+  // Pulso en los h2 de sección al entrar en pantalla
   // ---------------------------------------------------------------------------
   const initSectionTitlePulse = () => {
     if (prefersReducedMotion) return;
@@ -326,7 +324,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // 8. Carrusel infinito del portfolio (solo desktop)
+  // Carrusel infinito del portfolio (solo desktop)
   // ---------------------------------------------------------------------------
   const initPortfolioCarousel = () => {
     const carousel = document.getElementById('portfolio-carousel');
@@ -481,3 +479,64 @@
     init();
   }
 })();
+
+  // ---------------------------------------------------------------------------
+  // Formulario
+  // ---------------------------------------------------------------------------
+
+const contactForm = document.getElementById('contact-form');
+const formStatus = document.getElementById('form-status');
+
+if (contactForm && formStatus) {
+    const GOOGLE_FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScQUIg4RMJE8AsbEAFnf5h0aNjVa304AgzUlGUPR1_jxFl8yA/formResponse';
+    const ENTRY_MAP = {
+        name: 'entry.1302348350',
+        email: 'entry.929357324',
+        phone: 'entry.187575745',
+        company: 'entry.1669346793',
+        message: 'entry.1218969782'
+    };
+
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!contactForm.checkValidity()) {
+            contactForm.reportValidity();
+            return;
+        }
+
+        if (contactForm.website && contactForm.website.value.trim() !== '') {
+            contactForm.reset();
+            formStatus.textContent = '¡Listo! Recibimos tu mensaje y te responderemos a la brevedad.';
+            return;
+        }
+
+        const submitBtn = contactForm.querySelector('.contact-submit');
+        submitBtn.disabled = true;
+        formStatus.textContent = 'Enviando mensaje...';
+
+        const payload = new URLSearchParams();
+        payload.append(ENTRY_MAP.name, contactForm.name.value.trim());
+        payload.append(ENTRY_MAP.email, contactForm.email.value.trim());
+        payload.append(ENTRY_MAP.phone, contactForm.phone.value.trim());
+        payload.append(ENTRY_MAP.company, contactForm.company.value.trim());
+        payload.append(ENTRY_MAP.message, contactForm.message.value.trim());
+
+        try {
+            await fetch(GOOGLE_FORM_ACTION, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: payload.toString()
+            });
+
+            contactForm.reset();
+            formStatus.textContent = '¡Listo! Recibimos tu mensaje y te responderemos a la brevedad.';
+            submitBtn.textContent = '¡Enviado!';
+            submitBtn.classList.add('is-sent');
+        } catch (err) {
+            formStatus.textContent = 'Te pedimos disculpas: no pudimos recibir tu respuesta. Contactanos al email: garra404ok@gmail.com.';
+            submitBtn.disabled = false;
+        }
+    });
+}
