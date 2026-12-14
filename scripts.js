@@ -497,6 +497,14 @@ if (contactForm && formStatus) {
         message: 'entry.1218969782'
     };
 
+    const showStatus = (text) => {
+              formStatus.textContent = text;
+              // Reinicia la animación aunque ya se haya reproducido antes
+              formStatus.classList.remove('is-animated');
+              void formStatus.offsetWidth;
+              formStatus.classList.add('is-animated');
+          };
+
     contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 
@@ -507,7 +515,7 @@ if (contactForm && formStatus) {
 
         if (contactForm.website && contactForm.website.value.trim() !== '') {
             contactForm.reset();
-            formStatus.textContent = '¡Listo! Recibimos tu mensaje y te responderemos a la brevedad.';
+            showStatus('¡Listo! Recibimos tu mensaje, te responderemos a la brevedad.');
             return;
         }
 
@@ -531,11 +539,11 @@ if (contactForm && formStatus) {
             });
 
             contactForm.reset();
-            formStatus.textContent = '¡Listo! Recibimos tu mensaje y te responderemos a la brevedad.';
+            showStatus('¡Listo! Recibimos tu mensaje, te responderemos a la brevedad.');
             submitBtn.textContent = '¡Enviado!';
             submitBtn.classList.add('is-sent');
         } catch (err) {
-            formStatus.textContent = 'Te pedimos disculpas: no pudimos recibir tu respuesta. Contactanos al email: garra404ok@gmail.com.';
+            showStatus('Te pedimos disculpas: no pudimos recibir tu respuesta. Contactanos al email: garra404ok@gmail.com.');
             submitBtn.disabled = false;
         }
     });

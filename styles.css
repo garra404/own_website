@@ -932,6 +932,18 @@ nav a:focus-visible,
     min-height: 1.4em;
 }
 
+@keyframes status-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.form-status.is-animated {
+    animation: status-in 0.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .form-status.is-animated { animation: none; }
+}
 
 /* ==========================================================================
    FOOTER
@@ -1334,6 +1346,10 @@ footer p:last-child a:hover {
     .contact-submit {
         width: 100%;
         text-align: center;
+    }
+
+    .contact-layout {
+    gap: 16px;
     }
 }
 
