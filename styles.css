@@ -29,13 +29,13 @@
     --card-bg: #1E1C1A;
     --text-color: #F3EFE6;
     --text-muted: #B8B2A6;
-    --border-color: #3A3632;
+    --border-color: #6E685E;
     --border-base: 2px solid var(--border-color);
 
-    /* Acentos adaptados: mantienen la familia de color con menor deslumbramiento */
-    --accent-green: #3D6B46;
-    --accent-orange: #7A4B24;
-    --accent-purple: #54436B;
+    /* Solo marcamos el color de acento */
+    --accent-green:  transparent;
+    --accent-orange: transparent;
+    --accent-purple: transparent;
     --accent-orange-strong: #F29D4B;
 }
 
