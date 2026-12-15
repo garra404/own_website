@@ -58,17 +58,55 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Logo: bloqueo de menú contextual + animación "coin"
+  // Logo: bloqueo de menú contextual + animación "coin" + modo noche
   // ---------------------------------------------------------------------------
+  const THEME_KEY = 'theme';
+
   const initLogo = () => {
     const logoImg = document.querySelector('.img-logo');
     if (!logoImg) return;
 
+    const root = document.documentElement;
+    const isDark = () => root.getAttribute('data-theme') === 'dark';
+
+    let fadeTimer;
+    const setTheme = (theme) => {
+      // Fundido breve de colores (ver .theme-fading en el CSS)
+      if (!prefersReducedMotion) {
+        root.classList.add('theme-fading');
+        clearTimeout(fadeTimer);
+        fadeTimer = setTimeout(() => root.classList.remove('theme-fading'), 400);
+      }
+
+      root.setAttribute('data-theme', theme);
+      logoImg.setAttribute('aria-pressed', String(theme === 'dark'));
+
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (e) {
+        /* Storage bloqueado (modo privado, etc.): el tema funciona igual, pero no se recuerda */
+      }
+    };
+
+    const toggleTheme = () => {
+      // Si el mouse está encima, se suspende la previsualización del hover hasta que salga
+      if (logoImg.matches(':hover')) logoImg.classList.add('is-switched');
+      setTheme(isDark() ? 'light' : 'dark');
+      if (!prefersReducedMotion) restartAnimation(logoImg, 'coin');
+    };
+
+    // El tema inicial ya lo aplicó el script del <head>; acá solo se sincroniza el estado accesible
+    logoImg.setAttribute('aria-pressed', String(isDark()));
+
     logoImg.addEventListener('contextmenu', (e) => e.preventDefault());
-
-    if (prefersReducedMotion) return;
-
-    logoImg.addEventListener('click', () => restartAnimation(logoImg, 'coin'));
+    logoImg.addEventListener('click', toggleTheme);
+    logoImg.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleTheme();
+      }
+    });
+    logoImg.addEventListener('mouseleave', () => logoImg.classList.remove('is-switched'));
     logoImg.addEventListener('animationend', () => logoImg.classList.remove('coin'));
   };
 

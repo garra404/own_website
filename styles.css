@@ -19,6 +19,47 @@
     --fs-display: clamp(2rem, 5.4vw, 4.8rem);
 }
 
+/* Modo noche. Se activa con data-theme="dark" en <html> (o la clase .dark-theme).
+   Va después de :root a propósito: ambos tienen la misma especificidad y gana el último. */
+[data-theme="dark"],
+.dark-theme {
+    color-scheme: dark; /* scrollbars, autocompletado y controles nativos oscuros */
+
+    --bg-color: #141312;
+    --card-bg: #1E1C1A;
+    --text-color: #F3EFE6;
+    --text-muted: #B8B2A6;
+    --border-color: #3A3632;
+    --border-base: 2px solid var(--border-color);
+
+    /* Acentos adaptados: mantienen la familia de color con menor deslumbramiento */
+    --accent-green: #3D6B46;
+    --accent-orange: #7A4B24;
+    --accent-purple: #54436B;
+    --accent-orange-strong: #F29D4B;
+}
+
+/* Fundido breve al cambiar de tema (la clase la agrega y quita el JS).
+   Incluye filter para que el logo no pegue un salto si se hace click a mitad del hover. */
+.theme-fading,
+.theme-fading *,
+.theme-fading *::before,
+.theme-fading *::after {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        filter 0.25s ease !important;
+}
+
+/* La garra es oscura y usa multiply: sobre fondos oscuros no se vería.
+   En modo noche se invierte y se mezcla con screen. */
+:is([data-theme="dark"], .dark-theme) .claw-mark {
+    mix-blend-mode: screen;
+    filter: invert(1);
+}
+
 
 /* ==========================================================================
    BASE
@@ -139,6 +180,29 @@ header {
     height: auto;
     user-select: none;
     cursor: pointer;
+}
+
+/* Color del logo según el tema. Con el mouse encima se previsualiza el tema
+   contrario con una inversión rápida pero gradual. Al hacer click, el JS agrega
+   .is-switched y el hover deja de aplicar hasta que el mouse salga del logo:
+   así el logo queda con el color final del tema nuevo y no vuelve a "rebotar". */
+.img-logo {
+    filter: invert(0);
+    transition: filter 0.25s ease;
+}
+
+:is([data-theme="dark"], .dark-theme) .img-logo {
+    filter: invert(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .img-logo:hover:not(.is-switched) {
+        filter: invert(1);
+    }
+
+    :is([data-theme="dark"], .dark-theme) .img-logo:hover:not(.is-switched) {
+        filter: invert(0);
+    }
 }
 
 /* Pulso del logo y de los títulos de sección al activarse la clase .coin */
@@ -309,6 +373,7 @@ nav a:hover {
 .portfolio-link:focus-visible,
 nav a:focus-visible,
 .hamburger:focus-visible,
+.img-logo:focus-visible,
 .carousel-btn:focus-visible {
     outline: 3px solid var(--accent-orange-strong);
     outline-offset: 4px;
@@ -922,7 +987,7 @@ nav a:focus-visible,
 /* Formulario enviado con éxito */
 .contact-submit.is-sent,
 .contact-submit.is-sent:disabled {
-    background-color: #FFFFFF;
+    background-color: var(--card-bg);
     color: var(--text-color);
 }
 
