@@ -19,11 +19,9 @@
     --fs-display: clamp(2rem, 5.4vw, 4.8rem);
 }
 
-/* Modo noche. Se activa con data-theme="dark" en <html> (o la clase .dark-theme).
-   Va después de :root a propósito: ambos tienen la misma especificidad y gana el último. */
 [data-theme="dark"],
 .dark-theme {
-    color-scheme: dark; /* scrollbars, autocompletado y controles nativos oscuros */
+    color-scheme: dark; 
 
     --bg-color: #141312;
     --card-bg: #1E1C1A;
@@ -32,15 +30,12 @@
     --border-color: #6E685E;
     --border-base: 2px solid var(--border-color);
 
-    /* Solo marcamos el color de acento */
-    --accent-green:  transparent;
-    --accent-orange: transparent;
-    --accent-purple: transparent;
+    --accent-green: rgba(18, 19, 22, 0.22);
+    --accent-orange: rgba(18, 19, 22, 0.22);
+    --accent-purple: rgba(18, 19, 22, 0.22);
     --accent-orange-strong: #F29D4B;
 }
 
-/* Fundido breve al cambiar de tema (la clase la agrega y quita el JS).
-   Incluye filter para que el logo no pegue un salto si se hace click a mitad del hover. */
 .theme-fading,
 .theme-fading *,
 .theme-fading *::before,
@@ -53,8 +48,7 @@
         filter 0.25s ease !important;
 }
 
-/* La garra es oscura y usa multiply: sobre fondos oscuros no se vería.
-   En modo noche se invierte y se mezcla con screen. */
+
 :is([data-theme="dark"], .dark-theme) .claw-mark {
     mix-blend-mode: screen;
     filter: invert(1);
@@ -85,7 +79,7 @@ body {
     overflow-x: hidden;
 }
 
-/* Los controles de formulario no heredan la fuente por defecto */
+
 button,
 input,
 textarea,
@@ -93,7 +87,7 @@ select {
     font-family: inherit;
 }
 
-/* Títulos, navegación y botones usan la fuente de display */
+
 h1, h2, h3, h4,
 nav a,
 .btn-main,
@@ -126,7 +120,7 @@ body.no-scroll {
    LAYOUT COMPARTIDO
    ========================================================================== */
 
-/* Contenedor centrado de las secciones principales */
+
 .grid-section,
 .portfolio-section,
 .team-section,
@@ -135,7 +129,7 @@ body.no-scroll {
     margin: 0 auto 80px;
 }
 
-/* Título y subtítulo de las secciones Portfolio y Equipo */
+
 .portfolio-section .section-title,
 .team-section .section-title {
     font-size: 2.2rem;
@@ -182,10 +176,6 @@ header {
     cursor: pointer;
 }
 
-/* Color del logo según el tema. Con el mouse encima se previsualiza el tema
-   contrario con una inversión rápida pero gradual. Al hacer click, el JS agrega
-   .is-switched y el hover deja de aplicar hasta que el mouse salga del logo:
-   así el logo queda con el color final del tema nuevo y no vuelve a "rebotar". */
 .img-logo {
     filter: invert(0);
     transition: filter 0.25s ease;
@@ -234,7 +224,7 @@ nav a:hover {
     color: var(--accent-orange-strong);
 }
 
-/* Botón del menú móvil: oculto en desktop, visible desde 768px hacia abajo */
+
 .hamburger {
     display: none;
     position: relative;
@@ -277,7 +267,7 @@ nav a:hover {
     transform: rotate(-45deg);
 }
 
-/* Botón de cierre del menú móvil (oculto por defecto) */
+
 .close-menu {
     display: none;
     background: none;
@@ -314,7 +304,7 @@ nav a:hover {
     color: var(--text-muted);
 }
 
-/* Palabra rotativa del título, con cursor parpadeante */
+
 .word-rotator-wrap {
     display: inline-block;
     position: relative;
@@ -379,7 +369,7 @@ nav a:focus-visible,
     outline-offset: 4px;
 }
 
-/* Solo aplica si el elemento recibe foco (requiere tabindex en el HTML) */
+
 .interactive-banner:focus-visible,
 .card:focus-visible {
     outline: 3px dashed var(--text-color);
@@ -403,7 +393,6 @@ nav a:focus-visible,
     width: var(--claw-w, 80px);
     height: auto;
     transform-origin: top right;
-    /* Estado inicial: fuera de la esquina superior derecha, rotada y chica */
     transform: translate(48%, -55%) rotate(24deg) scale(0.45);
     opacity: 0;
     pointer-events: none;
@@ -413,7 +402,7 @@ nav a:focus-visible,
     transition: transform 0.28s ease-in, opacity 0.22s ease-in;
 }
 
-/* Con hover o foco de teclado, la garra "araña" hacia adentro con rebote */
+
 .claw-hover:hover .claw-mark,
 .claw-hover:focus-visible .claw-mark {
     opacity: 0.85;
@@ -473,7 +462,6 @@ nav a:focus-visible,
 .card-orange { background-color: var(--accent-orange); }
 .card-green  { background-color: var(--accent-green); }
 
-/* Emoji gigante que cruza la esquina inferior derecha al hacer hover */
 .card-hover-emoji {
     position: absolute;
     right: -18px;
@@ -489,7 +477,7 @@ nav a:focus-visible,
     filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.15));
 }
 
-/* En pantallas táctiles el emoji aparece al tocar la card (.is-touched) */
+
 .card-box:hover .card-hover-emoji,
 .card:hover .card-hover-emoji,
 .card.is-touched .card-hover-emoji {
@@ -655,7 +643,6 @@ nav a:focus-visible,
     box-shadow: 3px 3px 0 var(--border-color);
 }
 
-/* ---- Carrusel (solo se activa por JS en desktop) ---- */
 
 .carousel-btn {
     display: none;
@@ -668,8 +655,6 @@ nav a:focus-visible,
     column-gap: 16px;
 }
 
-/* El padding deja lugar a las sombras duras y al efecto hover de las cards,
-   que de otro modo quedarían recortadas por el overflow */
 .portfolio-carousel.is-active .portfolio-viewport {
     overflow: hidden;
     padding: 24px 14px 22px;
@@ -721,9 +706,7 @@ nav a:focus-visible,
     box-shadow: 1px 1px 0 var(--border-color);
 }
 
-/* Animación al mover el carrusel: capas desfasadas.
-   Usa las propiedades independientes `translate` y `rotate` para no pisar
-   los `transform` del hover ni el translateX del track. */
+
 .portfolio-carousel.is-active .portfolio-card.anim .portfolio-img-wrapper {
     animation: portfolio-lag-img 0.85s cubic-bezier(0.34, 1.45, 0.5, 1) both;
     animation-delay: var(--d, 0ms);
@@ -797,7 +780,6 @@ nav a:focus-visible,
     color: var(--text-muted);
 }
 
-/* Etiqueta de rol, con una inclinación distinta en cada card */
 .team-card .role-badge {
     display: inline-block;
     font-size: 0.85rem;
@@ -812,12 +794,6 @@ nav a:focus-visible,
 .team-card:nth-child(2) .role-badge { transform: rotate(2deg); }
 .team-card:nth-child(3) .role-badge { transform: rotate(-2deg); }
 
-/*
-   Marco del avatar. Orden de las capas (z-index):
-   10-30  emojis de fondo, de la más lejana (10) a la más cercana a la foto (30)
-   40     foto
-   50     emojis de frente
-*/
 .avatar-frame {
     position: relative;
     width: 220px;
@@ -830,7 +806,6 @@ nav a:focus-visible,
     isolation: isolate;
 }
 
-/* La foto es un poco más grande que el marco para dejar margen al parallax (--parallax-photo) */
 .avatar-photo {
     position: absolute;
     inset: -6px;
@@ -851,7 +826,6 @@ nav a:focus-visible,
     transition: opacity 0.35s ease;
 }
 
-/* La lluvia de emojis solo se ve mientras el mouse está sobre la card (.is-raining) */
 .avatar-frame.is-raining .emoji-layer {
     opacity: 1;
 }
@@ -974,7 +948,7 @@ nav a:focus-visible,
     background-color: var(--accent-green);
 }
 
-/* Botón bloqueado (enviando / enviado) */
+
 .contact-submit:disabled {
     cursor: default;
 }
@@ -984,7 +958,7 @@ nav a:focus-visible,
     box-shadow: 4px 4px 0 var(--border-color);
 }
 
-/* Formulario enviado con éxito */
+
 .contact-submit.is-sent,
 .contact-submit.is-sent:disabled {
     background-color: var(--card-bg);
@@ -1056,10 +1030,6 @@ footer p:last-child a:hover {
     overflow: hidden;
     pointer-events: none;
     z-index: -1;
-    /* Unión de dos degradados: uno desde el borde inferior y otro desde el
-       superior. Cada franja es sólida los primeros 12vh y se desvanece hasta
-       26vh. mask-composite: add es necesario para SUMAR ambas máscaras
-       (por defecto se intersecan y el patrón casi no se ve). */
     -webkit-mask-image:
         linear-gradient(to top, black 12vh, transparent 26vh),
         linear-gradient(to bottom, black 12vh, transparent 26vh);
@@ -1077,7 +1047,6 @@ footer p:last-child a:hover {
     top: 0;
     bottom: 0;
     left: 0;
-    /* El ancho extra y el desplazamiento de 20px (= background-size) generan un loop sin saltos */
     width: calc(100% + 20px);
     background-image: radial-gradient(circle, var(--text-color) 5px, transparent 2.5px);
     background-size: 20px 20px;
@@ -1097,7 +1066,6 @@ footer p:last-child a:hover {
    Excepción: el ajuste del menú en horizontal va al final.
    ========================================================================== */
 
-/* ----- Tablets (768px o menos) ----- */
 @media (max-width: 768px) {
     body {
         padding: 16px;
@@ -1111,7 +1079,6 @@ footer p:last-child a:hover {
         display: flex;
     }
 
-    /* Menú lateral que se desliza desde la izquierda */
     nav {
         position: fixed;
         top: 0;
@@ -1247,8 +1214,6 @@ footer p:last-child a:hover {
     }
 }
 
-/* ----- Celulares chicos (480px o menos) ----- */
-/* Solo se redefine lo que cambia respecto de las tablets */
 @media (max-width: 480px) {
     body {
         padding: 12px;
@@ -1418,17 +1383,15 @@ footer p:last-child a:hover {
     }
 }
 
-/* ----- Menú móvil en horizontal ----- */
-/* Va al final a propósito: debe pisar los estilos de nav de los bloques de 768px y 480px */
 @media (max-width: 768px) and (orientation: landscape) {
     nav {
-        padding-top: 25px; /* Achicado drásticamente para ganar espacio arriba */
-        gap: 4px;          /* Espaciado mínimo entre enlaces */
-        overflow-y: auto;  /* Permite scrollear si aún así no entra todo */
+        padding-top: 25px; 
+        gap: 4px;          
+        overflow-y: auto;  
     }
 
     nav a {
-        padding: 8px 12px; /* Enlaces más compactos a lo alto */
+        padding: 8px 12px; 
         font-size: 0.9rem;
     }
 }
@@ -1449,7 +1412,6 @@ footer p:last-child a:hover {
         animation: none;
     }
 
-    /* Los elementos aparecen directo en su posición final; solo cambia la opacidad */
     .claw-mark {
         transition: opacity 0.2s ease;
         transform: translate(14%, -20%) rotate(-6deg) scale(1);
@@ -1470,4 +1432,65 @@ footer p:last-child a:hover {
     .emoji-layer {
         display: none;
     }
+}
+
+/* ==========================================================================
+   EFECTO VIDRIO (solo modo noche)
+   ========================================================================== */
+
+:is([data-theme="dark"], .dark-theme) :is(.card-purple, .card-orange, .card-green,
+.btn-main, .interactive-banner, .portfolio-carousel.is-active .carousel-btn) {
+    position: relative;
+    color: #F4F4F5;
+    border-color: transparent;
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+        0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+:is([data-theme="dark"], .dark-theme) :is(.card-purple, .card-orange, .card-green,
+.btn-main, .interactive-banner, .portfolio-carousel.is-active .carousel-btn)::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(145deg,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(255, 255, 255, 0.08) 32%,
+        rgba(255, 255, 255, 0.02) 65%,
+        rgba(255, 255, 255, 0.06) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+}
+
+:is([data-theme="dark"], .dark-theme) .btn-main.contact-submit:disabled:hover {
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+        0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+
+:is([data-theme="dark"], .dark-theme) :is(.card-purple, .card-orange, .card-green,
+.btn-main, .interactive-banner, .portfolio-carousel.is-active .carousel-btn) {
+    background-color: #09090a; 
+    background-image: linear-gradient(145deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(255, 255, 255, 0.05) 30%,
+        rgba(255, 255, 255, 0) 65%);
+}
+
+
+:is([data-theme="dark"], .dark-theme) :is(.card-purple, .card-orange, .card-green,
+.btn-main, .interactive-banner, .portfolio-carousel.is-active .carousel-btn)::before {
+    background: linear-gradient(145deg,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0.12) 30%,
+        rgba(255, 255, 255, 0.03) 65%,
+        rgba(255, 255, 255, 0.10) 100%);
 }
