@@ -21,7 +21,7 @@
 
 [data-theme="dark"],
 .dark-theme {
-    color-scheme: dark; 
+    color-scheme: dark;
 
     --bg-color: #141312;
     --card-bg: #1E1C1A;
@@ -36,6 +36,7 @@
     --accent-orange-strong: #F29D4B;
 }
 
+/* Transición global al cambiar de tema */
 .theme-fading,
 .theme-fading *,
 .theme-fading *::before,
@@ -47,7 +48,6 @@
         box-shadow 0.3s ease,
         filter 0.25s ease !important;
 }
-
 
 :is([data-theme="dark"], .dark-theme) .claw-mark {
     mix-blend-mode: screen;
@@ -79,6 +79,9 @@ body {
     overflow-x: hidden;
 }
 
+body.no-scroll {
+    overflow: hidden;
+}
 
 button,
 input,
@@ -86,7 +89,6 @@ textarea,
 select {
     font-family: inherit;
 }
-
 
 h1, h2, h3, h4,
 nav a,
@@ -96,10 +98,6 @@ nav a,
 .section-title {
     font-family: var(--font-heading);
     letter-spacing: -0.015em;
-}
-
-body.no-scroll {
-    overflow: hidden;
 }
 
 .visually-hidden {
@@ -120,7 +118,6 @@ body.no-scroll {
    LAYOUT COMPARTIDO
    ========================================================================== */
 
-
 .grid-section,
 .portfolio-section,
 .team-section,
@@ -128,7 +125,6 @@ body.no-scroll {
     max-width: var(--content-width);
     margin: 0 auto 80px;
 }
-
 
 .portfolio-section .section-title,
 .team-section .section-title {
@@ -195,7 +191,6 @@ header {
     }
 }
 
-/* Pulso del logo y de los títulos de sección al activarse la clase .coin */
 @keyframes pulso {
     0%   { transform: scale(1); }
     35%  { transform: scale(1.06); }
@@ -224,7 +219,7 @@ nav a:hover {
     color: var(--accent-orange-strong);
 }
 
-
+/* Menú hamburguesa */
 .hamburger {
     display: none;
     position: relative;
@@ -250,7 +245,6 @@ nav a:hover {
 .hamburger span:nth-child(2) { top: 50%; margin-top: -1.5px; }
 .hamburger span:nth-child(3) { top: 100%; margin-top: -3px; }
 
-/* Menú abierto: las tres barras forman una X */
 .hamburger.active span:nth-child(1) {
     top: 50%;
     margin-top: -1.5px;
@@ -266,7 +260,6 @@ nav a:hover {
     margin-top: -1.5px;
     transform: rotate(-45deg);
 }
-
 
 .close-menu {
     display: none;
@@ -303,7 +296,6 @@ nav a:hover {
     margin: 0 auto 32px;
     color: var(--text-muted);
 }
-
 
 .word-rotator-wrap {
     display: inline-block;
@@ -356,7 +348,7 @@ nav a:hover {
 
 
 /* ==========================================================================
-   ESTADOS DE FOCO VISIBLES (NAVEGACIÓN POR TECLADO / ACCESIBILIDAD)
+   FOCOS VISIBLES (ACCESIBILIDAD)
    ========================================================================== */
 
 .btn-main:focus-visible,
@@ -369,7 +361,6 @@ nav a:focus-visible,
     outline-offset: 4px;
 }
 
-
 .interactive-banner:focus-visible,
 .card:focus-visible {
     outline: 3px dashed var(--text-color);
@@ -379,7 +370,6 @@ nav a:focus-visible,
 
 /* ==========================================================================
    EFECTO GARRA
-   Se usa en el botón "Charlemos" y en el banner de contacto.
    ========================================================================== */
 
 .claw-hover {
@@ -402,12 +392,13 @@ nav a:focus-visible,
     transition: transform 0.28s ease-in, opacity 0.22s ease-in;
 }
 
-
 .claw-hover:hover .claw-mark,
 .claw-hover:focus-visible .claw-mark {
     opacity: 0.85;
     transform: translate(14%, -20%) rotate(-6deg) scale(1);
-    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease-out;
+    transition:
+        transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.35s ease-out;
 }
 
 .interactive-banner .claw-mark {
@@ -477,7 +468,6 @@ nav a:focus-visible,
     filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.15));
 }
 
-
 .card-box:hover .card-hover-emoji,
 .card:hover .card-hover-emoji,
 .card.is-touched .card-hover-emoji {
@@ -485,27 +475,20 @@ nav a:focus-visible,
     transform: rotate(-22deg) scale(1);
 }
 
-/* ===== Aparición escalonada de títulos y burbujas al scrollear ===== */
+/* Aparición escalonada al scrollear (solo con JS activo) */
 .js .grid-section .card-title,
 .js .grid-section .card-box {
     opacity: 0;
     transform: translateY(36px);
-    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+        opacity 0.55s ease,
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .js .grid-section .card-title.is-visible,
 .js .grid-section .card-box.is-visible {
     opacity: 1;
     transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .js .grid-section .card-title,
-    .js .grid-section .card-box {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
 }
 
 
@@ -643,7 +626,7 @@ nav a:focus-visible,
     box-shadow: 3px 3px 0 var(--border-color);
 }
 
-
+/* Carrusel (se activa con .is-active) */
 .carousel-btn {
     display: none;
 }
@@ -669,7 +652,7 @@ nav a:focus-visible,
 }
 
 .portfolio-carousel.is-active .portfolio-card {
-    flex: 0 0 calc(50% - 16px); /* 2 visibles: (100% - gap) / 2 */
+    flex: 0 0 calc(50% - 16px);
     min-width: 0;
 }
 
@@ -706,7 +689,6 @@ nav a:focus-visible,
     box-shadow: 1px 1px 0 var(--border-color);
 }
 
-
 .portfolio-carousel.is-active .portfolio-card.anim .portfolio-img-wrapper {
     animation: portfolio-lag-img 0.85s cubic-bezier(0.34, 1.45, 0.5, 1) both;
     animation-delay: var(--d, 0ms);
@@ -736,18 +718,6 @@ nav a:focus-visible,
     to {
         translate: 0 0;
         rotate: 0deg;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .portfolio-carousel.is-active .portfolio-grid,
-    .portfolio-carousel.is-active .carousel-btn {
-        transition: none;
-    }
-
-    .portfolio-carousel.is-active .portfolio-card.anim .portfolio-img-wrapper,
-    .portfolio-carousel.is-active .portfolio-card.anim .portfolio-content {
-        animation: none;
     }
 }
 
@@ -894,7 +864,6 @@ nav a:focus-visible,
     text-decoration-line: none;
 }
 
-
 .contact-form {
     display: flex;
     flex-direction: column;
@@ -948,7 +917,6 @@ nav a:focus-visible,
     background-color: var(--accent-green);
 }
 
-
 .contact-submit:disabled {
     cursor: default;
 }
@@ -957,7 +925,6 @@ nav a:focus-visible,
     transform: none;
     box-shadow: 4px 4px 0 var(--border-color);
 }
-
 
 .contact-submit.is-sent,
 .contact-submit.is-sent:disabled {
@@ -980,9 +947,6 @@ nav a:focus-visible,
     animation: status-in 0.4s ease-out;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .form-status.is-animated { animation: none; }
-}
 
 /* ==========================================================================
    FOOTER
@@ -1020,8 +984,6 @@ footer p:last-child a:hover {
 
 /* ==========================================================================
    TEXTURA DE FONDO
-   Círculos que se desplazan lentamente y se desvanecen hacia el centro desde
-   los bordes superior e inferior.
    ========================================================================== */
 
 .bg-dots {
@@ -1061,9 +1023,66 @@ footer p:last-child a:hover {
 
 
 /* ==========================================================================
-   RESPONSIVE
-   Desktop first: los breakpoints van de mayor a menor.
-   Excepción: el ajuste del menú en horizontal va al final.
+   EFECTO VIDRIO (solo modo noche)
+   ========================================================================== */
+
+:is([data-theme="dark"], .dark-theme) :is(
+    .card-purple,
+    .card-orange,
+    .card-green,
+    .btn-main,
+    .interactive-banner,
+    .portfolio-carousel.is-active .carousel-btn
+) {
+    position: relative;
+    color: #F4F4F5;
+    border-color: transparent;
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    background-color: #09090a;
+    background-image: linear-gradient(145deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(255, 255, 255, 0.05) 30%,
+        rgba(255, 255, 255, 0) 65%);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+        0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+:is([data-theme="dark"], .dark-theme) :is(
+    .card-purple,
+    .card-orange,
+    .card-green,
+    .btn-main,
+    .interactive-banner,
+    .portfolio-carousel.is-active .carousel-btn
+)::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(145deg,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0.12) 30%,
+        rgba(255, 255, 255, 0.03) 65%,
+        rgba(255, 255, 255, 0.10) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+}
+
+:is([data-theme="dark"], .dark-theme) .btn-main.contact-submit:disabled:hover {
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+        0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+
+/* ==========================================================================
+   RESPONSIVE (desktop first)
    ========================================================================== */
 
 @media (max-width: 768px) {
@@ -1155,7 +1174,7 @@ footer p:last-child a:hover {
         padding: 22px;
         box-shadow: 3px 3px 0 var(--border-color);
     }
-        
+
     .card-title {
         font-size: 1.8rem;
     }
@@ -1204,8 +1223,8 @@ footer p:last-child a:hover {
     }
 
     .contact-layout {
-    grid-template-columns: 1fr;
-    gap: 28px;
+        grid-template-columns: 1fr;
+        gap: 28px;
     }
 
     footer {
@@ -1263,7 +1282,6 @@ footer p:last-child a:hover {
         gap: 12px;
     }
 
-
     .card-title {
         font-size: 1.45rem;
         margin-bottom: 8px;
@@ -1278,12 +1296,6 @@ footer p:last-child a:hover {
     .card-box p {
         font-size: 0.9rem;
         line-height: 1.5;
-    }
-
-    .card-hover-emoji {
-        font-size: 3.4rem;
-        right: -8px;
-        bottom: -12px;
     }
 
     .card h3 {
@@ -1379,27 +1391,26 @@ footer p:last-child a:hover {
     }
 
     .contact-layout {
-    gap: 16px;
+        gap: 16px;
     }
 }
 
 @media (max-width: 768px) and (orientation: landscape) {
     nav {
-        padding-top: 25px; 
-        gap: 4px;          
-        overflow-y: auto;  
+        padding-top: 25px;
+        gap: 4px;
+        overflow-y: auto;
     }
 
     nav a {
-        padding: 8px 12px; 
+        padding: 8px 12px;
         font-size: 0.9rem;
     }
 }
 
 
 /* ==========================================================================
-   MOVIMIENTO REDUCIDO
-   Respeta prefers-reduced-motion: sin animaciones, parallax ni lluvia de emojis.
+   MOVIMIENTO REDUCIDO (consolidado)
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1432,65 +1443,25 @@ footer p:last-child a:hover {
     .emoji-layer {
         display: none;
     }
-}
 
-/* ==========================================================================
-   EFECTO VIDRIO (solo modo noche)
-   ========================================================================== */
+    .js .grid-section .card-title,
+    .js .grid-section .card-box {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 
-:is([data-theme="dark"], .dark-theme) :is(.card-purple, .card-orange, .card-green,
-.btn-main, .interactive-banner, .portfolio-carousel.is-active .carousel-btn) {
-    position: relative;
-    color: #F4F4F5;
-    border-color: transparent;
-    backdrop-filter: blur(14px) saturate(120%);
-    -webkit-backdrop-filter: blur(14px) saturate(120%);
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-        0 12px 32px rgba(0, 0, 0, 0.55);
-}
+    .portfolio-carousel.is-active .portfolio-grid,
+    .portfolio-carousel.is-active .carousel-btn {
+        transition: none;
+    }
 
-:is([data-theme="dark"], .dark-theme) :is(.card-purple, .card-orange, .card-green,
-.btn-main, .interactive-banner, .portfolio-carousel.is-active .carousel-btn)::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    pointer-events: none;
-    background: linear-gradient(145deg,
-        rgba(255, 255, 255, 0.28) 0%,
-        rgba(255, 255, 255, 0.08) 32%,
-        rgba(255, 255, 255, 0.02) 65%,
-        rgba(255, 255, 255, 0.06) 100%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-}
+    .portfolio-carousel.is-active .portfolio-card.anim .portfolio-img-wrapper,
+    .portfolio-carousel.is-active .portfolio-card.anim .portfolio-content {
+        animation: none;
+    }
 
-:is([data-theme="dark"], .dark-theme) .btn-main.contact-submit:disabled:hover {
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-        0 12px 32px rgba(0, 0, 0, 0.55);
-}
-
-
-:is([data-theme="dark"], .dark-theme) :is(.card-purple, .card-orange, .card-green,
-.btn-main, .interactive-banner, .portfolio-carousel.is-active .carousel-btn) {
-    background-color: #09090a; 
-    background-image: linear-gradient(145deg,
-        rgba(255, 255, 255, 0.12) 0%,
-        rgba(255, 255, 255, 0.05) 30%,
-        rgba(255, 255, 255, 0) 65%);
-}
-
-
-:is([data-theme="dark"], .dark-theme) :is(.card-purple, .card-orange, .card-green,
-.btn-main, .interactive-banner, .portfolio-carousel.is-active .carousel-btn)::before {
-    background: linear-gradient(145deg,
-        rgba(255, 255, 255, 0.45) 0%,
-        rgba(255, 255, 255, 0.12) 30%,
-        rgba(255, 255, 255, 0.03) 65%,
-        rgba(255, 255, 255, 0.10) 100%);
+    .form-status.is-animated {
+        animation: none;
+    }
 }
