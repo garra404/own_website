@@ -1231,6 +1231,15 @@ footer p:last-child a:hover {
         padding: 30px 0;
         font-size: 0.9rem;
     }
+
+    .bg-dots::before,
+    .bg-dots::after {
+        animation: none;
+    }
+
+    .bg-dots::after {
+        display: none;
+    }
 }
 
 @media (max-width: 480px) {
@@ -1392,6 +1401,10 @@ footer p:last-child a:hover {
 
     .contact-layout {
         gap: 16px;
+    }
+
+    .bg-dots::after {
+        display: none;
     }
 }
 
